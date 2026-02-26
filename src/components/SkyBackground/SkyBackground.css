@@ -81,47 +81,74 @@
     filter: drop-shadow(0 20px 30px rgba(100, 150, 200, 0.15));
 }
 
-/* Cloud 1: Large, top right */
+/* Cloud 1: Large, top right — well separated */
 [data-theme="light"] .sky-cloud-img--1 {
-    width: 650px;
-    top: -2%;
-    right: -10%;
+    width: clamp(320px, 50vw, 680px);
+    top: 0%;
+    right: -5%;
     opacity: 0.95;
     animation: levitateCloud 18s ease-in-out infinite;
     z-index: 5;
 }
 
-/* Cloud 2: Medium large, top left */
+/* Cloud 2: Medium, top left — opposite corner */
 [data-theme="light"] .sky-cloud-img--2 {
-    width: 500px;
-    top: 8%;
-    left: -8%;
+    width: clamp(260px, 38vw, 500px);
+    top: 5%;
+    left: -5%;
     opacity: 0.85;
     animation: levitateCloudReverse 24s ease-in-out infinite;
     z-index: 4;
 }
 
-/* Cloud 3: Midground, middle right but high up */
+/* Cloud 3: Smaller, bottom right — clearly separated */
 [data-theme="light"] .sky-cloud-img--3 {
-    width: 350px;
-    top: 18%;
-    right: 25%;
-    opacity: 0.75;
+    width: clamp(180px, 24vw, 360px);
+    bottom: 5%;
+    right: 10%;
+    top: auto;
+    opacity: 0.6;
     animation: levitateCloud 20s ease-in-out infinite;
     animation-delay: -5s;
     z-index: 3;
     filter: drop-shadow(0 20px 30px rgba(100, 150, 200, 0.1));
 }
 
-/* Cloud 4: Midground, center/left high up */
+/* Cloud 4: Smallest, bottom left — clearly separated */
 [data-theme="light"] .sky-cloud-img--4 {
-    width: 250px;
-    top: 25%;
-    left: 20%;
-    opacity: 0.65;
+    width: clamp(140px, 18vw, 260px);
+    bottom: 8%;
+    left: 8%;
+    top: auto;
+    opacity: 0.5;
     animation: levitateCloudReverse 22s ease-in-out infinite;
     animation-delay: -12s;
     z-index: 3;
+}
+
+/* Mobile: keep all clouds contained and smaller */
+@media (max-width: 768px) {
+    [data-theme="light"] .sky-cloud-img--1 {
+        width: clamp(200px, 70vw, 320px);
+        top: 0%;
+        right: -8%;
+    }
+
+    [data-theme="light"] .sky-cloud-img--2 {
+        width: clamp(160px, 50vw, 240px);
+        top: 2%;
+        left: -6%;
+    }
+
+    [data-theme="light"] .sky-cloud-img--3 {
+        width: clamp(120px, 35vw, 180px);
+        bottom: 4%;
+        right: 5%;
+    }
+
+    [data-theme="light"] .sky-cloud-img--4 {
+        display: none;
+    }
 }
 
 /* Smooth, floating levitation animations */

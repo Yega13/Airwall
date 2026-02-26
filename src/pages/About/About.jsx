@@ -79,9 +79,9 @@ export default function About() {
 
     return (
         <main className="about">
-            <SkyBackground />
             {/* ——— HERO ——— */}
             <section className="about__hero" aria-label="About hero">
+                <SkyBackground />
                 <div className="about__hero-overlay" />
                 <div className="about__hero-content container">
                     <motion.span

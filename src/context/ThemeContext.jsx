@@ -14,7 +14,11 @@ export function ThemeProvider({ children }) {
     }, [theme]);
 
     const toggleTheme = () => {
+        const root = document.documentElement;
+        root.classList.add('theme-transition');
         setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+        const timer = setTimeout(() => root.classList.remove('theme-transition'), 350);
+        return () => clearTimeout(timer);
     };
 
     return (

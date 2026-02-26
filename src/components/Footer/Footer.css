@@ -271,17 +271,50 @@
 
 @media (max-width: 480px) {
     .footer__inner {
-        padding-top: 36px;
+        padding-top: 24px;
+        padding-bottom: 20px;
+    }
+
+    .footer__brand {
+        margin-bottom: 20px;
+    }
+
+    .footer__logo-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .footer__logo-text {
+        font-size: 1.3rem;
+    }
+
+    .footer__tagline {
+        font-size: 0.78rem;
+        display: none;
     }
 
     .footer__grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        text-align: center;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        padding: 20px 0;
+        text-align: left;
+    }
+
+    .footer__col:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .footer__heading {
+        margin-bottom: 12px;
+        font-size: 0.65rem;
     }
 
     .footer__links {
-        align-items: center;
+        gap: 8px;
+    }
+
+    .footer__link {
+        font-size: 0.8rem;
     }
 
     .footer__link:hover {
@@ -289,15 +322,34 @@
     }
 
     .footer__link--contact {
-        justify-content: center;
+        font-size: 0.78rem;
+    }
+
+    .footer__hours {
+        font-size: 0.78rem;
+        margin-bottom: 16px;
     }
 
     .footer__socials {
-        justify-content: center;
+        justify-content: flex-start;
+        gap: 8px;
     }
 
-    .footer__logo-text {
-        font-size: 1.6rem;
+    .footer__social-link {
+        width: 32px;
+        height: 32px;
+    }
+
+    .footer__bottom {
+        padding-top: 16px;
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .footer__edge-diamond {
+        padding: 8px 16px;
+        font-size: 12px;
     }
 }
 
@@ -316,64 +368,199 @@
 }
 
 /* ================================================
-   DAY MODE FOOTER — Bright & Natural 🌿☀️
+   DAY MODE FOOTER — Blue Sky 🌤️☀️
    ================================================ */
 [data-theme="light"] .footer {
     background: #f4f9ff;
-    color: #4a5d73;
-    border-top: 1px solid rgba(135, 206, 235, 0.3);
+    color: rgba(255, 255, 255, 0.85);
+    border-top: none;
 }
 
 [data-theme="light"] .footer::before {
     background:
-        radial-gradient(ellipse 600px 400px at 20% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 400px 300px at 80% 80%, rgba(201, 168, 76, 0.06) 0%, transparent 70%);
+        radial-gradient(ellipse 600px 400px at 20% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 300px at 80% 80%, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
 }
 
 [data-theme="light"] .footer__edge-line {
-    background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.5), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
 }
 
 [data-theme="light"] .footer__edge-diamond {
-    color: #c9a84c;
+    color: var(--color-accent-gold-light);
 }
 
 [data-theme="light"] .footer__logo {
-    color: #1a2540;
+    color: #fff;
 }
 
 [data-theme="light"] .footer__tagline {
-    color: #5c728e;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 [data-theme="light"] .footer__heading {
-    color: #1a2540;
+    color: var(--color-accent-gold-light);
+}
+
+[data-theme="light"] .footer__grid {
+    border-top-color: rgba(255, 255, 255, 0.15);
+    border-bottom-color: rgba(255, 255, 255, 0.15);
 }
 
 [data-theme="light"] .footer__link {
-    color: #4a5d73;
+    color: rgba(255, 255, 255, 0.75);
 }
 
 [data-theme="light"] .footer__link:hover {
-    color: #c9a84c;
-    /* Gold hover */
+    color: #fff;
 }
 
-[data-theme="light"] .footer__social {
-    border-color: rgba(135, 206, 235, 0.5);
-    color: #4a5d73;
+[data-theme="light"] .footer__hours {
+    color: rgba(255, 255, 255, 0.7);
 }
 
-[data-theme="light"] .footer__social:hover {
-    background: rgba(201, 168, 76, 0.1);
-    border-color: #c9a84c;
-    color: #1a2540;
+[data-theme="light"] .footer__social-link {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="light"] .footer__social-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #fff;
 }
 
 [data-theme="light"] .footer__bottom {
-    border-color: rgba(135, 206, 235, 0.3);
+    border-color: rgba(255, 255, 255, 0.15);
 }
 
 [data-theme="light"] .footer__copyright {
-    color: #7189a3;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="light"] .footer__bottom-link {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="light"] .footer__bottom-link:hover {
+    color: #fff;
+}
+
+[data-theme="light"] .footer__bottom-dot {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+[data-theme="light"] .footer__link--contact svg {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="light"] .footer__link--contact:hover svg {
+    color: #fff;
+}
+
+/* ================================================
+   FOOTER SKY — Clouds (Light) / Stars (Dark)
+   ================================================ */
+
+.footer-sky {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* ——— Dark mode stars ——— */
+.footer-sky__particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.footer-sky__star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle linear infinite;
+    box-shadow:
+        0 0 5px rgba(255, 255, 255, 0.6),
+        0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.footer-sky__star:nth-child(even) {
+    width: 2.5px;
+    height: 2.5px;
+    background: #e0cc7a;
+    box-shadow:
+        0 0 6px rgba(201, 168, 76, 0.7),
+        0 0 12px rgba(201, 168, 76, 0.3);
+}
+
+/* ——— Light mode clouds ——— */
+[data-theme="light"] .footer-sky__clouds {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+[data-theme="light"] .footer-sky__cloud {
+    position: absolute;
+    will-change: transform;
+    filter: drop-shadow(0 10px 20px rgba(100, 150, 200, 0.1));
+    opacity: 0.5;
+}
+
+/* Cloud 1: Bottom-left, large */
+[data-theme="light"] .footer-sky__cloud--1 {
+    width: 500px;
+    bottom: -15%;
+    left: -8%;
+    opacity: 0.55;
+    animation: levitateCloud 22s ease-in-out infinite;
+    animation-delay: -3s;
+}
+
+/* Cloud 2: Top-right area */
+[data-theme="light"] .footer-sky__cloud--2 {
+    width: 450px;
+    top: 5%;
+    right: -5%;
+    opacity: 0.5;
+    animation: levitateCloudReverse 20s ease-in-out infinite;
+    animation-delay: -8s;
+}
+
+/* Cloud 3: Bottom-right */
+[data-theme="light"] .footer-sky__cloud--3 {
+    width: 480px;
+    bottom: -10%;
+    right: 18%;
+    opacity: 0.5;
+    animation: levitateCloud 23s ease-in-out infinite;
+    animation-delay: -11s;
+}
+
+
+
+
+/* Update light footer background to match header blue sky */
+[data-theme="light"] .footer {
+    background: linear-gradient(170deg, #2563a8 0%, #3a7bd5 25%, #6cb4ee 60%, #87CEEB 100%);
+}
+
+@media (max-width: 768px) {
+    [data-theme="light"] .footer-sky__cloud--1 {
+        width: 260px;
+    }
+    [data-theme="light"] .footer-sky__cloud--2 {
+        width: 220px;
+    }
+    [data-theme="light"] .footer-sky__cloud--3 {
+        width: 200px;
+    }
 }

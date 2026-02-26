@@ -1,7 +1,45 @@
 import { Link } from 'react-router-dom';
+import { useContext } from 'react';
+import { ThemeContext } from '../../context/ThemeContext';
 import { useLanguage } from '../../hooks/useLanguage';
 import translations from '../../data/translations';
 import './Footer.css';
+
+function FooterSky() {
+    const { theme } = useContext(ThemeContext);
+    const isLight = theme === 'light';
+
+    return (
+        <div className="footer-sky" aria-hidden="true">
+            {/* Dark mode: star particles */}
+            {!isLight && (
+                <div className="footer-sky__particles">
+                    {Array.from({ length: 25 }).map((_, i) => (
+                        <span
+                            key={i}
+                            className="footer-sky__star"
+                            style={{
+                                left: `${Math.random() * 100}%`,
+                                top: `${Math.random() * 100}%`,
+                                animationDelay: `${Math.random() * 5}s`,
+                                animationDuration: `${2 + Math.random() * 3}s`,
+                            }}
+                        />
+                    ))}
+                </div>
+            )}
+
+            {/* Light mode: clouds in different positions from header */}
+            {isLight && (
+                <div className="footer-sky__clouds">
+                    <img src="/cloud.png" alt="" className="footer-sky__cloud footer-sky__cloud--1" />
+                    <img src="/cloud.png" alt="" className="footer-sky__cloud footer-sky__cloud--2" />
+                    <img src="/cloud.png" alt="" className="footer-sky__cloud footer-sky__cloud--3" />
+                </div>
+            )}
+        </div>
+    );
+}
 
 const socialLinks = [
     {
@@ -50,6 +88,8 @@ export default function Footer() {
 
     return (
         <footer className="footer" role="contentinfo">
+            {/* Sky background — clouds (light) / stars (dark) */}
+            <FooterSky />
             {/* Decorative top edge */}
             <div className="footer__edge" aria-hidden="true">
                 <div className="footer__edge-line" />

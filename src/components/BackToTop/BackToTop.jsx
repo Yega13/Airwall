@@ -11,10 +11,10 @@ export default function BackToTop() {
                 <motion.button
                     className="back-to-top"
                     onClick={scrollToTop}
-                    initial={{ opacity: 0, scale: 0.5, y: 20 }}
+                    initial={{ opacity: 0, scale: 0.8, y: 12 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.5, y: 20 }}
-                    transition={{ duration: 0.3, type: 'spring', stiffness: 260 }}
+                    exit={{ opacity: 0, scale: 0.8, y: 12 }}
+                    transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
                     aria-label="Back to top"
                     title="Back to top"
                 >

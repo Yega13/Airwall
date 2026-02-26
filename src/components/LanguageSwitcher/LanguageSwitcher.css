@@ -5,15 +5,15 @@
 .lang-switch__trigger {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
+    gap: 8px;
+    padding: 8px 16px;
     border-radius: var(--border-radius-full);
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.15);
     color: #fff;
     cursor: pointer;
     transition: background var(--transition-fast), border-color var(--transition-fast);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
 }
 
 .header--scrolled .lang-switch__trigger {
@@ -32,8 +32,8 @@
 }
 
 .lang-switch__flag-svg {
-    width: 22px;
-    height: 16px;
+    width: 26px;
+    height: 19px;
     border-radius: 2px;
     object-fit: cover;
     flex-shrink: 0;
@@ -108,4 +108,22 @@
 
 .lang-switch__option-label {
     white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .lang-switch__trigger {
+        padding: 6px 10px;
+        gap: 5px;
+        font-size: var(--fs-xs);
+    }
+
+    .lang-switch__flag-svg {
+        width: 20px;
+        height: 15px;
+    }
+
+    .lang-switch__chevron svg {
+        width: 10px;
+        height: 10px;
+    }
 }

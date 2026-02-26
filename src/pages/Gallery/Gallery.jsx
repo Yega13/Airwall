@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../../hooks/useLanguage';
 import translations from '../../data/translations';
-import { galleryImages } from '../../data/galleryData';
+import { galleryImages, orderImages } from '../../data/galleryData';
 import GalleryModal from '../../components/GalleryModal/GalleryModal';
 import SkyBackground from '../../components/SkyBackground/SkyBackground';
 import './Gallery.css';
@@ -15,6 +15,14 @@ const fadeUp = {
         transition: { delay: i * 0.08, duration: 0.5, ease: 'easeOut' },
     }),
 };
+
+const videoData = [
+    { id: 1, src: '/videos/vid1.mp4' },
+    { id: 2, src: '/videos/Video_1.mp4' },
+    { id: 3, src: '/videos/Video_2.mp4' },
+    { id: 4, src: '/videos/Video_3.mp4' },
+    { id: 5, src: '/videos/Video_4.mp4' },
+];
 
 export default function Gallery() {
     const { language } = useLanguage();
@@ -43,9 +51,9 @@ export default function Gallery() {
 
     return (
         <main className="gallery-page">
-            <SkyBackground />
             {/* ——— HERO ——— */}
             <section className="gallery-page__hero" aria-label="Gallery hero">
+                <SkyBackground />
                 <div className="gallery-page__hero-overlay" />
                 <div className="gallery-page__hero-content container">
                     <motion.span
@@ -102,20 +110,113 @@ export default function Gallery() {
                                         className="gallery-page__item-image"
                                         loading="lazy"
                                     />
-                                    <div className="gallery-page__item-overlay">
-                                        <span className="gallery-page__item-zoom">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                                <circle cx="11" cy="11" r="8" />
-                                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                                                <line x1="11" y1="8" x2="11" y2="14" />
-                                                <line x1="8" y1="11" x2="14" y2="11" />
-                                            </svg>
-                                        </span>
-                                    </div>
+                                    <div className="gallery-page__item-overlay" />
                                 </div>
                             </motion.div>
                         ))}
                     </motion.div>
+                </div>
+            </section>
+
+            {/* ——— VIDEOS ——— */}
+            <section className="gallery-page__videos" aria-label="Gallery videos">
+                <div className="container">
+                    <motion.div
+                        className="gallery-page__videos-header"
+                        variants={fadeUp}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, margin: '-100px' }}
+                    >
+                        <span className="gallery-page__hero-tag">Behind the Scenes</span>
+                        <h2 className="gallery-page__videos-title">Watch Our Work in Action</h2>
+                    </motion.div>
+                    <div className="gallery-page__videos-grid">
+                        {videoData.map((video, i) => (
+                            <motion.div
+                                className="gallery-page__video-item"
+                                key={video.id}
+                                variants={fadeUp}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, margin: '-40px' }}
+                                custom={i % 3}
+                            >
+                                <video
+                                    src={video.src}
+                                    controls
+                                    muted
+                                    playsInline
+                                    preload="metadata"
+                                    className="gallery-page__video"
+                                    controlsList="novolume nofullscreen"
+                                    onVolumeChange={e => { e.target.muted = true; }}
+                                />
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ——— CUSTOM ORDER CTA ——— */}
+            <section className="gallery-page__custom-cta" aria-label="Request a custom order">
+                <div className="container">
+                    <motion.div
+                        className="gallery-page__custom-cta-inner"
+                        variants={fadeUp}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, margin: '-80px' }}
+                    >
+                        <span className="gallery-page__hero-tag">Your Idea, Our Craft</span>
+                        <h2 className="gallery-page__custom-cta-title">Want Any Picture on Your Wall?</h2>
+                        <p className="gallery-page__custom-cta-desc">
+                            Send us your idea — a photo, a theme, or just a description — and we'll design and craft it for you. We'll get back to you with a preview and quote.
+                        </p>
+                        <a href="/contact" className="gallery-page__custom-cta-btn">Request a Custom Order</a>
+                    </motion.div>
+                </div>
+            </section>
+
+            {/* ——— ORDER ——— */}
+            <section className="gallery-page__order" aria-label="Order a custom design">
+                <div className="container">
+                    <motion.div
+                        className="gallery-page__videos-header"
+                        variants={fadeUp}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, margin: '-100px' }}
+                    >
+                        <span className="gallery-page__hero-tag">Order a Design</span>
+                        <h2 className="gallery-page__videos-title">Custom Themed Walls</h2>
+                        <p className="gallery-page__order-desc">Pick a design and we'll bring it to life for your event.</p>
+                    </motion.div>
+                    <div className="gallery-page__videos-grid">
+                        {orderImages.map((img, i) => (
+                            <motion.div
+                                className="gallery-page__order-item"
+                                key={img.id}
+                                variants={fadeUp}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, margin: '-40px' }}
+                                custom={i % 3}
+                            >
+                                <div className="gallery-page__order-inner">
+                                    <img
+                                        src={img.src}
+                                        alt={img.alt}
+                                        className="gallery-page__order-image"
+                                        loading="lazy"
+                                    />
+                                    <div className="gallery-page__order-overlay">
+                                        <a href="/contact" className="gallery-page__order-btn">Order This</a>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
                 </div>
             </section>
 

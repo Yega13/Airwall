@@ -59,6 +59,41 @@ export const galleryImages = [
         alt: 'Sequin wall installation — grand celebration setup',
         category: 'Events',
     },
+    {
+        id: 11,
+        src: '/images/Wall_11.jpg',
+        alt: 'Sequin wall installation — luxury wedding decor',
+        category: 'Weddings',
+    },
+    {
+        id: 12,
+        src: '/images/Wall_12.jpg',
+        alt: 'Sequin wall installation — stylish decor feature',
+        category: 'Decor',
+    },
+    {
+        id: 13,
+        src: '/images/2.jpg',
+        alt: 'Sequin wall installation — event backdrop',
+        category: 'Events',
+    },
+    {
+        id: 14,
+        src: '/images/Wall_Birthday.jpg',
+        alt: 'Sequin wall installation — birthday celebration setup',
+        category: 'Events',
+    },
 ];
 
 export const galleryCategories = ['All', 'Weddings', 'Events', 'Decor'];
+
+export const orderImages = [
+    { id: 1, src: '/images/Wall_Candy.jpg',     alt: 'Custom candy themed sequin wall design' },
+    { id: 2, src: '/images/Wall_Cup.jpg',       alt: 'Custom cup themed sequin wall design' },
+    { id: 3, src: '/images/Wall_Snowflake.jpg', alt: 'Custom snowflake winter sequin wall design' },
+    { id: 4, src: '/images/Wall_Snowman.jpg',   alt: 'Custom snowman holiday sequin wall design' },
+    { id: 5, src: '/images/Wall_toy.jpg',       alt: 'Custom toy themed sequin wall design' },
+    { id: 6, src: '/images/Wall_Tree.jpg',      alt: 'Custom tree holiday sequin wall design' },
+    { id: 7, src: '/images/Wall_Ball.jpg',      alt: 'Custom ball themed sequin wall design' },
+    { id: 8, src: '/images/Wall_Juve.jpg',      alt: 'Custom Juventus themed sequin wall design' },
+];
