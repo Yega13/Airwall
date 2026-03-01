@@ -29,9 +29,10 @@
   <meta name="twitter:title" content="Airwall — Premium Decorative Sequin Walls" />
   <meta name="twitter:description" content="Armenia's leading decorative sequin wall company." />
 
-  <!-- Security: Content Security Policy (uncomment for production) -->
-  <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self'; frame-src 'none';" /> -->
+  <!-- Security headers (also enforced server-side via public/_headers on Netlify) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Structured Data: LocalBusiness -->

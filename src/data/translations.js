@@ -152,6 +152,10 @@ const translations = {
         footer_contact: 'Contact',
         footer_follow: 'Follow Us',
         footer_copyright: '© 2025 Airwall. All rights reserved.',
+
+        notfound_title: 'Page Not Found',
+        notfound_desc: "The page you're looking for seems to have slipped through our sequin walls. Let's get you back on track.",
+        notfound_btn: 'Back to Home',
     },
     am: {
         nav_home: "Գլխավոր",
@@ -300,6 +304,10 @@ const translations = {
         footer_contact: "Կապ",
         footer_follow: "Հետևեք մեզ",
         footer_copyright: "© 2025 Airwall. Բոլոր իրավունքները պաշտպանված են։",
+
+        notfound_title: "Էջը Չի Գտնվել",
+        notfound_desc: "Փնտրած էջը, կարծես, անցել է մեր փայլոնե պատերի ետևից։ Վերադառնանք ճանապարհ։",
+        notfound_btn: "Վերադառնալ Գլխավոր",
     },
     ru: {
         nav_home: 'Главная',
@@ -454,6 +462,10 @@ const translations = {
         footer_contact: 'Контакт',
         footer_follow: 'Мы в Соцсетях',
         footer_copyright: '© 2025 Airwall. Все права защищены.',
+
+        notfound_title: 'Страница Не Найдена',
+        notfound_desc: 'Страница, которую вы ищете, будто ускользнула сквозь наши стены из пайеток. Вернёмся на путь.',
+        notfound_btn: 'На Главную',
     },
 };
 

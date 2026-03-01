@@ -1,0 +1,30 @@
+/*
+  # Prevent clickjacking — no page can be embedded in an iframe
+  X-Frame-Options: DENY
+
+  # Block MIME-type sniffing
+  X-Content-Type-Options: nosniff
+
+  # Legacy XSS filter (IE / older browsers)
+  X-XSS-Protection: 1; mode=block
+
+  # Control referrer info sent on navigation
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Restrict browser features not needed by this site
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=(), usb=(), serial=()
+
+  # Force HTTPS for 1 year (only takes effect over HTTPS)
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+  # Content Security Policy
+  # – script-src: allow self + inline (React needs this); no eval
+  # – style-src:  allow self + inline + Google Fonts
+  # – font-src:   allow self + Google Fonts CDN
+  # – img-src:    allow self + data URIs (favicon canvas) + blob + HTTPS
+  # – connect-src: allow self (fetch/XHR calls)
+  # – frame-src:  block all iframes
+  # – object-src: block plugins (Flash, etc.)
+  # – base-uri:   restrict <base> tag to self
+  # – form-action: restrict form targets to self
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';

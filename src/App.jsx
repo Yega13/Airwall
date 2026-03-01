@@ -11,6 +11,7 @@ import About from './pages/About/About';
 import Gallery from './pages/Gallery/Gallery';
 import Contact from './pages/Contact/Contact';
 import Pricing from './pages/Pricing/Pricing';
+import NotFound from './pages/NotFound/NotFound';
 import './styles/variables.css';
 import './styles/reset.css';
 import './styles/animations.css';
@@ -57,6 +58,7 @@ function AnimatedRoutes() {
         <Route path="/gallery" element={<PageWrapper><Gallery /></PageWrapper>} />
         <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
         <Route path="/pricing" element={<PageWrapper><Pricing /></PageWrapper>} />
+        <Route path="*" element={<PageWrapper><NotFound /></PageWrapper>} />
       </Routes>
     </AnimatePresence>
   );
